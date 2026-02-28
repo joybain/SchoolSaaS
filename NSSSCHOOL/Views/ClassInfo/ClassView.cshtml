@@ -1,0 +1,112 @@
+﻿@using Service.ViewModel.Entatity
+@model IEnumerable<ClassViewModel>
+@{
+    ViewData["Title"] = "Class Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+
+<div class="container mt-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="mb-0">Class Management</h2>
+
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createClassModal">
+            + Create New Class
+        </button>
+    </div>
+
+    <!-- Message Area -->
+    <div id="msgArea"></div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle" id="classTable" style="width:100%">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:60px;">#</th>
+                            <th>Class Name</th>
+                            <th style="width:120px;">Class ID</th>
+                            <th style="width:180px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classTbody">
+                        <!-- jQuery will render rows here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Modal -->
+<div class="modal fade" id="createClassModal" tabindex="-1" aria-labelledby="createClassModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createClassModalLabel">Create New Class</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="createClassForm">
+                    <div class="mb-3">
+                        <label class="form-label">Class Name</label>
+                        <input type="text" class="form-control" id="className" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Class ID</label>
+                        <input type="number" class="form-control" id="classId" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Save Class</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editClassModal" tabindex="-1" aria-labelledby="editClassModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editClassModalLabel">Edit Class</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="editClassForm">
+                    <input type="hidden" id="editId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Class Name</label>
+                        <input type="text" class="form-control" id="editClassName" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Class ID</label>
+                        <input type="number" class="form-control" id="editClassId" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <!-- Your script -->
+    <script src="~/script/setupmodual/classscript.js"></script>
+
+}

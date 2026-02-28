@@ -1,0 +1,194 @@
+﻿@{
+    var title = ViewData["Title"] as string ?? "Dashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - NSSLSCHOOL</title>
+
+    <!-- Bootstrap 5.3 (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/NSSLSCHOOL.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/adminPanel.css" asp-append-version="true" />
+
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="logo">NS</div>
+                <div>
+                    <div class="name">NSSLSCHOOL</div>
+                    <div class="tag">Dark Modern Dashboard</div>
+                </div>
+            </div>
+
+            <div class="nav-label">Main</div>
+
+            <a class="slink active" asp-area="" asp-page="/Index">
+                <span class="sicon"><i class="bi bi-grid-1x2-fill"></i></span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="slink" href="#"><span class="sicon"><i class="bi bi-people-fill"></i></span><span>Students</span></a>
+            <a class="slink" href="#"><span class="sicon"><i class="bi bi-person-badge-fill"></i></span><span>Teachers</span></a>
+            <a class="slink" href="#"><span class="sicon"><i class="bi bi-clipboard-check-fill"></i></span><span>Attendance</span></a>
+            <a class="slink" href="#"><span class="sicon"><i class="bi bi-cash-coin"></i></span><span>Fees & Billing</span></a>
+
+            <div class="nav-label mt-3">System</div>
+
+            <a class="slink" asp-area="" asp-page="/Privacy">
+                <span class="sicon"><i class="bi bi-shield-lock-fill"></i></span>
+                <span>Privacy</span>
+            </a>
+
+            <a class="slink" href="#"><span class="sicon"><i class="bi bi-gear-fill"></i></span><span>Settings</span></a>
+
+            <div class="mt-3 px-2">
+                <div class="glass p-3">
+                    <div class="small" style="color:var(--muted)">Quick Tip</div>
+                    <div class="fw-semibold">Build MVP first</div>
+                    <div class="small mt-1" style="color:var(--muted)">Students → Attendance → Fees</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+
+            <!-- TOPBAR (FIXED) -->
+            <div class="topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-app btn-sm" id="btnSidebarDesktop" type="button" title="Toggle sidebar">
+                        <i class="bi bi-layout-sidebar-inset"></i>
+                    </button>
+
+                    <div>
+                        <div class="fw-bold">@title</div>
+                        <div class="small" style="color:var(--muted)">Smart campus control center</div>
+                    </div>
+                </div>
+
+                <div class="search flex-grow-1 d-none d-md-block" style="max-width:560px;">
+                    <input class="form-control" placeholder="Search students, invoices, classes..." />
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <!-- THEME TOGGLE -->
+                    <button class="theme-btn" id="themeToggle" title="Toggle theme">
+                        <i class="bi" id="themeIcon"></i>
+                    </button>
+
+                    <!-- Login -->
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+
+                <!-- Page Body -->
+                <div class="glass p-4">
+                    @RenderBody()
+                </div>
+
+                <div class="small mt-3" style="color:var(--muted)">
+                    &copy; 2026 - NSSLSCHOOL • ASP.NET Core + Bootstrap 5
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+
+    <!-- Sidebar Toggle: Desktop collapse + Mobile slide -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const btn = document.getElementById("btnSidebarDesktop");
+            const sidebar = document.getElementById("sidebar");
+            const KEY = "nssl-sidebar";
+
+            if (!btn || !sidebar) return;
+
+            function applyDesktop(state) {
+                if (state === "collapsed") document.body.classList.add("sidebar-collapsed");
+                else document.body.classList.remove("sidebar-collapsed");
+            }
+
+            // Load saved state
+            const saved = localStorage.getItem(KEY) || "expanded";
+            applyDesktop(saved);
+
+            btn.addEventListener("click", function () {
+                const isMobile = window.matchMedia("(max-width: 991.98px)").matches;
+
+                if (isMobile) {
+                    // mobile: slide open/close
+                    sidebar.classList.toggle("open");
+                    return;
+                }
+
+                // desktop: collapse/expand
+                const isCollapsed = document.body.classList.contains("sidebar-collapsed");
+                const newState = isCollapsed ? "expanded" : "collapsed";
+                localStorage.setItem(KEY, newState);
+                applyDesktop(newState);
+            });
+
+            // mobile: click outside to close
+            document.addEventListener("click", function (e) {
+                const isMobile = window.matchMedia("(max-width: 991.98px)").matches;
+                if (!isMobile) return;
+
+                if (!sidebar.classList.contains("open")) return;
+
+                const clickedInside = sidebar.contains(e.target) || btn.contains(e.target);
+                if (!clickedInside) sidebar.classList.remove("open");
+            });
+        });
+    </script>
+
+
+    <!-- Theme Toggle (Light/Dark) -->
+    <script>
+        (function () {
+            const btn = document.getElementById("themeToggle");
+            const icon = document.getElementById("themeIcon");
+            const KEY = "nssl-theme";
+
+            function apply(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                document.documentElement.setAttribute("data-bs-theme", theme);
+
+                // dark থাকলে sun icon (মানে next light হবে)
+                if (theme === "dark") icon.className = "bi bi-sun";
+                else icon.className = "bi bi-moon-stars";
+            }
+
+            const saved = localStorage.getItem(KEY) || "dark";
+            apply(saved);
+
+            btn.addEventListener("click", () => {
+                const current = document.documentElement.getAttribute("data-theme");
+                const next = current === "dark" ? "light" : "dark";
+                localStorage.setItem(KEY, next);
+                apply(next);
+            });
+        })();
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
